@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-canvas font-sans text-ink antialiased; font-feature-settings: "cv11", "ss01"; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  ::selection { background: #FBEBB9; }
+  :focus-visible { @apply outline-none ring-2 ring-gold ring-offset-2 ring-offset-canvas; }
+  textarea { resize: none; }
+}
+
+@layer components {
+  .field-base {
+    @apply w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-[15px] text-ink shadow-soft transition-colors placeholder:text-neutral-400 hover:border-neutral-300 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .field-error { @apply border-danger focus:border-danger focus:ring-danger/20; }
+}
+
+.pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0.75rem); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+.print-only { display: none; }
+@media print {
+  @page { margin: 16mm; }
+  body { background: #fff !important; }
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  .print-card { break-inside: avoid; box-shadow: none !important; border-color: #ddd !important; }
+  main { padding: 0 !important; }
+  aside { display: none !important; }
+}
+
+@keyframes draw { from { stroke-dashoffset: 40; } to { stroke-dashoffset: 0; } }
+.draw-check { stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw 0.6s 0.25s ease-out forwards; }
